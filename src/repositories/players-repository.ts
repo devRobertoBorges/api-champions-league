@@ -1,4 +1,5 @@
 import { PlayerModel } from "../models/player-model";
+import { StatisticsModel } from "../models/statistics-model";
 
 const database: PlayerModel[] = [
   {
@@ -332,6 +333,30 @@ export const findPlayerById = async(id: Number): Promise<PlayerModel | undefined
 };
 
 export const insertPlayer = async (player: PlayerModel) => {
-  database.push(player);
+    database.push(player);
+};
+
+export const deleteOnePlayer = async (id: Number) => {
+    const index = database.findIndex (p => p.id === id);
+
+    if(index === -1){
+      return false;
+    };
+
+    database.splice(index, 1);
+
+    return true;
+};
+
+export const findAndModifyPlayer = async (id: number, statistics: StatisticsModel): Promise<PlayerModel | undefined> => {
+    const playerIndex = database.findIndex( player => player.id === id);
+
+    if(playerIndex === -1){
+      return undefined ;
+    };
+
+    database[playerIndex].statistics = statistics;
+
+    return database[playerIndex];
 };
 

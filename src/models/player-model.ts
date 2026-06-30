@@ -13,4 +13,4 @@ export interface PlayerModel {
       Defending: Number,
       Physical: Number,
     };
-} 
+};

@@ -1,7 +1,8 @@
-import { response } from "express";
+
 import { PlayerModel } from "../models/player-model";
 import * as PlayerRepository from "../repositories/players-repository";
 import * as HttpResponse from "../utils/http-helper";
+import { StatisticsModel } from "../models/statistics-model";
 
 export const getPlayerService = async () => {
     const data = await PlayerRepository.findAllPlayers();
@@ -24,7 +25,7 @@ export const getPlayerByIdService = async (id: Number) => {
     if (data){
         response = HttpResponse.ok(data);
     }else{
-        response = HttpResponse.noContent()
+        response = HttpResponse.badRequest()
     };
 
     return response;
@@ -44,3 +45,24 @@ export const createPlayerService = async (player: PlayerModel) => {
     return response;
 };
 
+export const deletePlayerService = async (id: Number) => {
+    const deleted = await PlayerRepository.deleteOnePlayer(id);
+
+    if (!deleted) {
+        return await HttpResponse.badRequest();
+    }else {
+            return await HttpResponse.ok({message: "deleted"});
+    };
+};
+
+export const updatePlayerService = async (id: number, statistics: StatisticsModel) => {
+
+    const data = await PlayerRepository.findAndModifyPlayer(id, statistics);
+
+    if (!data){
+        return await HttpResponse.badRequest();
+    }
+
+    return await HttpResponse.ok(data);
+
+};
